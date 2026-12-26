@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Kesar Bakes — Responsive Layout Rules
+   Tested across Desktop (1280px+), Laptop (1024px), Tablet (768px),
+   and Mobile down to 360px with zero horizontal overflow.
+   ========================================================================== */
+
+/* Large Tablets & Small Laptops (<= 1120px) */
+@media (max-width: 1120px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offers-card {
+    padding: 2.5rem;
+  }
+
+  .hero-floating-card {
+    left: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablets & Mobile Navigation Breakpoint (<= 960px) */
+@media (max-width: 960px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-actions .btn-header-cta {
+    display: none;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    width: min(300px, 85vw);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 1.5rem 1.25rem;
+    background-color: var(--white);
+    border-left: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(100%);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 995;
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    transform: translateX(0);
+  }
+
+  .nav-link {
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+  }
+
+  .hero {
+    padding-block: 2.75rem 3.75rem;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .offers-card,
+  .enquiry-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .hero-media {
+    order: -1;
+  }
+
+  .hero-floating-card {
+    position: static;
+    margin-top: 1rem;
+    max-width: 100%;
+  }
+
+  .about-year-badge {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .reviews-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Portrait Tablets / Large Phones (<= 768px) */
+@media (max-width: 768px) {
+  .container {
+    width: min(var(--container-max), 100% - 2rem);
+  }
+
+  .section {
+    padding-block: 3.75rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .offers-card {
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .enquiry-info-card,
+  .enquiry-form-card {
+    padding: 1.65rem 1.35rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+}
+
+/* Phones (<= 560px) */
+@media (max-width: 560px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .brand {
+    gap: 0.55rem;
+  }
+
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: 1.16rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero {
+    padding-block: 2rem 3rem;
+  }
+
+  .hero-badge {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-highlights {
+    gap: 0.75rem 1.1rem;
+  }
+
+  .menu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .features-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .filter-bar {
+    gap: 0.45rem;
+  }
+
+  .filter-btn {
+    padding: 0.52rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .promo-box {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .about-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal-dialog {
+    padding: 1.4rem 1.15rem;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Narrow 360px Devices */
+@media (max-width: 390px) {
+  .brand-tagline {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 1.92rem;
+  }
+
+  .product-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offers-card {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .offer-item {
+    padding: 0.95rem 0.95rem;
+  }
+
+  .review-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .enquiry-info-card,
+  .enquiry-form-card {
+    padding: 1.3rem 1.05rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
